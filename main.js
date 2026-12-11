@@ -19,7 +19,8 @@
   const root = document.documentElement;
   const descriptionMeta = document.querySelector('meta[name="description"]');
   const translatable = document.querySelectorAll("[data-it]");
-  const otherLabel = document.getElementById("other");
+  const localizedLinks = document.querySelectorAll("[data-href-it]");
+  const otherLabel =document.getElementById("other");
   const switcher = document.getElementById("switch");
 
   function readStored() {
@@ -73,6 +74,13 @@
       const value = node.getAttribute("data-" + language);
       if (value) {
         node.textContent = value;
+      }
+    });
+
+    localizedLinks.forEach(function (node) {
+      const href = node.getAttribute("data-href-" + language);
+      if (href) {
+        node.setAttribute("href", href);
       }
     });
 
